@@ -1,0 +1,285 @@
+Projeto completo — Chat AI web (design minimalista, bonito, sem azul, cadastro só com nome+senha) ✨
+
+Uau — você quer tudo: 50 funções sólidas, design minimalista e elegante (sem azul), lógica inteligente e prompts prontos. Gostei do desafio — segue um plano completo e detalhado, com UI, UX, segurança, dados e prompts. Vou ser dramático só na dose certa. 😉💫
+
+⸻
+
+Visão geral rápida (1 frase)
+
+Um chat AI web minimalista, elegante e funcional, com cadastro simples (nome + senha), foco em privacidade, experiência fluida e 50 funcionalidades pensadas para produtividade, criatividade e segurança — tudo sem depender de logins externos.
+
+⸻
+
+Paleta de cores (não azul) — proposta
+	•	Fundo claro principal: #FFF9F6 (creme suave)
+	•	Fundo escuro / contrastante: #1E1B18 (carvão)
+	•	Texto primário: #2B2B2B
+	•	Acento principal: #FF6B5F (coral quente)
+	•	Acento secundário: #8ABF9F (verde menta)
+	•	Neutros e bordas: #E8E3E0 / #D1CCC8
+Use variações para tema claro/escuro (mesmos tokens, invertendo fundos). Nada de azul — calor, elegância e modernidade. 🎨
+
+Fonte e tipografia
+	•	Família: Inter (principal) + Georgia (cabeçalhos opcionais)
+	•	Escalas: 14px base, h1 28–32px, h2 20–24px
+	•	Altura de linha generosa (1.45) e espaçamento confortável para leitura.
+
+Microcopy e tom
+	•	Simpático, levemente dramático/encantador: “Vamos conversar?”, “Pronto para criar?” — sem ser infantil. ❤️
+
+⸻
+
+Estrutura de tela (desktop)
+	•	Header (superior): logo minimal, nome do app, ícone perfil, botão “novo chat”.
+	•	Sidebar esquerda (colapsável): lista de conversas + botão “nova”.
+	•	Área central: janela da conversa — bolhas, carimbo de tempo.
+	•	Painel direito (opcional): contexto, templates, configurações da conversa (toggles: temperatura, tom).
+	•	Composer flutuante: campo de texto grande, botão enviar, atalhos, ícone anexo (upload local), emoji, botão “gerar” para prompts.
+
+⸻
+
+Fluxo de cadastro (simples: nome + senha)
+	•	Tela: campo Nome (obrigatório), Senha (obrigatório), botão Criar conta.
+	•	Não há opção de login por Gmail/terceiros (conforme solicitado).
+	•	Segurança/UX:
+	•	Senha com feedback de força (meter de força); sugestão para usar gerenciador de senhas.
+	•	Ao criar conta, mostre código de recuperação de uso único (o usuário é instruído a salvar offline) — alternativa ao e-mail.
+	•	Sessões via cookie HttpOnly com JWT; opção “Lembrar este dispositivo”.
+	•	Recuperação de conta:
+	•	Sem email: recuperar por código de recuperação gerado no cadastro OU perguntas de recuperação (opcional, menos seguro).
+	•	Incentivar download do código de recuperação (arquivo .txt) imediatamente após cadastro.
+
+⸻
+
+API / Backend — princípios
+	•	Senhas: hashing com Argon2 (ou bcrypt) + salt.
+	•	Autenticação: JWT em cookie HttpOnly + refresh tokens.
+	•	Proteção: CSRF tokens, CORS restrito, rate limiting, WAF básico.
+	•	Dados: encriptação em repouso de campos sensíveis (opcional E2EE para conversas privadas).
+
+⸻
+
+Modelo de dados (resumo)
+	•	Users: id, nome, password_hash, recovery_code_hash, prefs, created_at.
+	•	Conversations: id, user_id, title, visibility, tags, created_at, summary.
+	•	Messages: id, conversation_id, role (user/assistant/system), content, metadata, created_at.
+	•	Prompts/Templates: id, user_id, name, content, category.
+	•	Logs/Events: para analytics (anônimo por padrão).
+
+⸻
+
+As 50 funções — listadas e explicadas (sim! todas)
+	1.	Cadastro simples (nome + senha)
+	•	Interface limpa, validação de senha, geração de código de recuperação. UX rápido e sem terceiros.
+	2.	Login com sessão segura
+	•	Cookie HttpOnly + refresh token; proteger com CSRF.
+	3.	Recuperação via código de recuperação
+	•	Usuário baixa/guarda o código; usar para resetar a senha sem e-mail.
+	4.	Criar nova conversa
+	•	Botão “Nova” com opção de tema (ex.: Brainstorm, Debug, Resumo).
+	5.	Lista de conversas com thumbnails
+	•	Mini-preview da última mensagem, tags e data; ordenável e pesquisável.
+	6.	Pesquisar conversas e mensagens (full-text)
+	•	Busca rápida por palavras-chave e filtro por tags/data.
+	7.	Favoritar / Fixar conversas
+	•	Acesso rápido às conversas importantes.
+	8.	Pastas / tags para conversas
+	•	Organização sem complexidade: arrastar e soltar para pastas.
+	9.	Painel de templates de prompt
+	•	Templates categorizados (ex.: Marketing, Código, Resumos).
+	10.	Templates personalizáveis
+	•	Salvar templates do usuário, editar e versionar.
+	11.	Composer avançado (shift+enter para nova linha)
+	•	Texto rico, sugestões inline, autocompletar prompts.
+	12.	Sugestões de prompt (smart assistant suggestions)
+	•	Quando o usuário escreve, sugestões contextuais aparecem (ex.: reformular, resumir).
+	13.	Modo de tom / persona (selecionável)
+	•	Ex.: formal, casual, criativo — altera a saída do modelo.
+	14.	Controle de temperatura & comprimento
+	•	Slider simples para criatividade e máximo de tokens.
+	15.	Memory por conversa (contexto curto)
+	•	Mantém contexto recente; o usuário pode “limpar contexto”.
+	16.	Memória persistente opt-in
+	•	Salva preferências/infos úteis (opt-in explícito), com painel de edição/deleção.
+	17.	Resumo automático (TL;DR)
+	•	Botão “resumir conversa” gera sumário curto e action items.
+	18.	Exportar conversa (MD / TXT / JSON)
+	•	Export client-side; sem upload externo.
+	19.	Exportar PDF (cliente)
+	•	Geração de PDF estilizado (tema, cabeçalho, logo).
+	20.	Importar conversas / prompts (JSON)
+	•	Para migração de dados ou backups.
+	21.	Editar mensagem enviada (apenas user)
+	•	Corrigir texto, com histórico de edições.
+	22.	Desfazer envio / excluir mensagem
+	•	Pequeno período para desfazer (5–10s) + excluir permanente.
+	23.	Reações e emojis nas mensagens
+	•	Sinalização rápida de utilidade / favoritismo.
+	24.	Anexos locais (upload para storage do app)
+	•	Uploads permitidos apenas em storage interno; o usuário mantém controle. (Sem integrações externas por padrão.)
+	25.	Visualização de arquivos no painel (PDF/imagem/texto)
+	•	Preview rápido no painel direito.
+	26.	Assistente de código (code mode)
+	•	Highligting, sugestões, explicações; diliência para não executar código no servidor.
+	27.	Comparar versões de resposta
+	•	Gerar 2–3 variações e comparar lado a lado.
+	28.	Modo multi-turn rápido (chain prompts)
+	•	Permite enfileirar instruções para fluxo complexo (ex.: analisar → resumir → traduzir).
+	29.	Gerador de prompts (auto-expand)
+	•	Transforma uma ideia curta em um prompt longo e otimizado.
+	30.	Model selector (interno)
+	•	Se haver mais de um modelo, escolher entre opções (risco: manter mínimo — sem integrações externas).
+	31.	Limpeza e expiração de dados (política)
+	•	Usuário define deletar conversas automaticamente após X dias.
+	32.	Privacidade por padrão
+	•	Dados anônimos para analytics; logs sem conteúdo sensível.
+	33.	Modo offline / PWA (cache local)
+	•	PWA que salva rascunhos e permite visualização offline.
+	34.	Autosave de rascunho
+	•	Rascunhos salvos por conversa automaticamente.
+	35.	Keyboard shortcuts (ctrl+k, / para comandos)
+	•	Produtividade: novo chat, buscar, enviar, format.
+	36.	Acessibilidade (ARIA, leitor de tela, foco visível)
+	•	Contraste, suporte teclado total, labels claros.
+	37.	Atalhos de macOS/Windows (Cmd/Ctrl shortcuts)
+	•	Foco na fluidez para power users.
+	38.	Resumo por assunto (tags automáticas)
+	•	IA sugere tags com base no conteúdo da conversa.
+	39.	Modo apresentação / foco (full screen)
+	•	Esconder barras laterais e postar em modo “apresentação”.
+	40.	Controle de tokens / custo estimado
+	•	Indicador estimado de custo/consumo de tokens por requisição.
+	41.	Quota & rate limit pessoal
+	•	Evita abuso; feedback amigável quando limite atingido.
+	42.	Admin console (para devs)
+	•	Logs anonimizados, métricas de uso, gestão de incidentes.
+	43.	Moderation filter e segurança de conteúdo
+	•	Filtragem automática para conteúdo sensível/ilegal/ofensivo.
+	44.	Exportar prompts em lote
+	•	Backup/export da sua biblioteca de prompts.
+	45.	Compartilhar conversa (link protegido ou arquivo)
+	•	Gera arquivo exportável ou link protegido por senha (sem expor dados).
+	46.	Modo colaborativo (edição compartilhada)
+	•	V0: convidar outro usuário por código de sessão (sem integrações). Controle de permissões.
+	47.	Insights & analytics pessoais
+	•	Quantas conversas, temas mais frequentes, tempo médio de resposta — anônimo por padrão.
+	48.	Tema customizável (cores & tipografia)
+	•	O usuário pode escolher paleta (sem azul por padrão).
+	49.	Assistente de onboarding interativo
+	•	Micro-tours, dicas contextuais e templates sugeridos.
+	50.	Multilinguagem com detecção automática
+	•	Troca de idioma automática; tradução inline opcional.
+
+⸻
+
+Arquitetura UI detalhada (componentes e tokens)
+	•	Design tokens: --color-bg, --color-text, --accent, --radius, --space-1..6, --font-size-base.
+	•	Componentes:
+	•	Topbar (perfil, busca global).
+	•	SidebarConversationList (virtualized list para performance).
+	•	ChatWindow (virtual scroller, agrupamento por dia).
+	•	MessageBubble (roles: user/assistant/system).
+	•	Composer (textarea autosize, attachments, plugins area).
+	•	RightPanel (templates/context/metadata).
+	•	Microinterações:
+	•	Loading skeletons, subtle bounce on new incoming message, ripple on click, success toast animado.
+	•	Animações: CSS transitions suaves; não exagerar (prefira performance).
+
+⸻
+
+Prompt system / exemplos prontos
+
+Prompt sistema (template base):
+
+Você é Assistente Aural, um assistente conciso, útil e amigável. Responda em [idioma do usuário], mantenha contexto das últimas 3 mensagens e pergunte clarificações apenas quando estritamente necessário. Use tom: {TONALIDADE}.
+
+Templates úteis (usuário pode clonar):
+	•	Resumo executivo: “Resuma as mensagens a seguir em 5 bullets com um título e 3 action items.”
+	•	Reescrever e polir email: “Reescreva este e-mail para ser profissional e sucinto (<= 200 caracteres).”
+	•	Debugar código JS: “Explique o bug neste trecho e sugira correção com patch. Código: ...”
+	•	Brainstorming de nomes: “Gere 30 nomes curtos para um produto X, estilo jovem e sofisticado.”
+
+⸻
+
+Segurança & privacidade (práticas recomendadas)
+	•	Senhas: Argon2 + salt; nunca armazenar senhas em texto.
+	•	Logs: truncar/omit conteúdo sensível, armazenar hashes quando necessário.
+	•	Criptografia: TLS everywhere; opcional E2EE para conversas marcadas como confidenciais.
+	•	Moderação: filtro automático (NLP) para conteúdo impróprio; aviso e bloqueio se violar políticas.
+	•	Backup: permitir export pessoal completo; deleção irreversible ao pedido do usuário.
+
+⸻
+
+Experiência móvel
+	•	UI responsiva com Composer fixo em baixo; sidebar colapsável; gestures (swipe para arquivar).
+	•	PWA: adicionar à tela inicial; sincronização incremental.
+
+⸻
+
+Considerações de performance
+	•	Virtualized lists (react-window / equivalent).
+	•	Debounce nos inputs de busca.
+	•	Cache local (IndexedDB) para conversas e rascunhos.
+	•	Requests assíncronos com streaming (se o backend/model suportar) para exibir tokens aos poucos.
+
+⸻
+
+Moderation e responsabilidade
+	•	Mensagens que violam regras são automaticamente sinalizadas; usuário recebe aviso e ação (editar/excluir).
+	•	Registro de remoções e motivos para auditoria (preservando privacidade).
+
+⸻
+
+Blueprint de endpoints (resumo)
+	•	POST /signup — {name, password} → cria user + recovery_code.
+	•	POST /login — {name, password} → retorna sessão.
+	•	POST /conversations — cria conversa.
+	•	GET /conversations — lista.
+	•	GET /conversations/:id/messages — stream de mensagens.
+	•	POST /conversations/:id/messages — envia mensagem.
+	•	POST /templates — salva template.
+	•	POST /export — exporta conversa (gera arquivo no client).
+	•	POST /recover — {name, recovery_code, new_password}.
+
+⸻
+
+Sugestão de roadmap mínimo (MVP)
+	1.	Autenticação simples + UI de chat + composer.
+	2.	Storage de conversas + busca local.
+	3.	Templates e TL;DR.
+	4.	Segurança (hashing, HTTPS) e políticas de privacidade.
+	5.	Melhoria: resumo, export, offline/PWA.
+
+⸻
+
+Prompts de exemplo prontos para colocar no app (três)
+	1.	Resumão executivo
+	•	“Leia a conversa abaixo e gere um resumo executivo com título, 5 bullets e 3 próximos passos.”
+	2.	Melhora de texto
+	•	“Polir o texto a seguir para tom profissional e conciso (máx. 120 palavras).”
+	3.	Gerador de prompt
+	•	“Transforme esta ideia (uma frase) em um prompt detalhado para um assistente de marketing.”
+
+⸻
+
+UX extras que encantam
+	•	Confetti sutil ao salvar template favorito;
+	•	Modo “drama” (opcional): respostas com humor leve e frases afetivas (padrão desligado, por privacidade/profissionalismo);
+	•	Atendimento offline: dicas e modelos pré-carregados quando sem conexão.
+
+⸻
+
+Entrega final — o que eu recomendo você implementar primeiro
+	•	MVP: autenticação (nome+senha), composer, chat stream, templates, export básico.
+	•	Em seguida: search, resumo TL;DR, segurança reforçada, PWA.
+
+⸻
+
+Se quiser, eu posso agora:
+	•	Gerar um mockup textual (wireframe) das telas (cadastro, lista de conversas, chat aberto, painel de templates).
+	•	Ou criar a lista de endpoints detalhada com payloads de request/response.
+	•	Ou criar 10 prompts premium prontos para colecionar no app.
+
+Qual desses quer que eu faça já agora? 😄🔥
+
+(PS: mantive tudo sem Gmail/integração; se quiser alguma integração opcional no futuro — por exemplo backups via Google Drive — deixamos como plugin desligado por padrão.)
