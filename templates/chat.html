@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aural Chat AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-left">
+                <button id="toggleSidebar" class="icon-btn">☰</button>
+                <h1 class="logo">Aural ✨</h1>
+            </div>
+            <div class="header-center">
+                <input type="text" id="searchInput" placeholder="Buscar conversas..." class="search-input">
+            </div>
+            <div class="header-right">
+                <button id="newChatBtn" class="btn btn-primary">Nova Conversa</button>
+                <button id="logoutBtn" class="icon-btn">🚪</button>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <aside id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Conversas</h2>
+                </div>
+                <div id="conversationList" class="conversation-list"></div>
+            </aside>
+            
+            <main class="chat-area">
+                <div id="welcomeScreen" class="welcome-screen">
+                    <h2>Vamos conversar? ✨</h2>
+                    <p>Selecione uma conversa ou crie uma nova para começar</p>
+                </div>
+                
+                <div id="chatWindow" class="chat-window" style="display: none;">
+                    <div class="chat-header">
+                        <h3 id="chatTitle">Nova Conversa</h3>
+                        <div class="chat-actions">
+                            <button id="favBtn" class="icon-btn" title="Favoritar">⭐</button>
+                            <button id="deleteBtn" class="icon-btn" title="Excluir">🗑️</button>
+                        </div>
+                    </div>
+                    <div id="messages" class="messages"></div>
+                    <div class="composer">
+                        <textarea id="messageInput" placeholder="Digite sua mensagem... (Shift+Enter para nova linha)" rows="1"></textarea>
+                        <button id="sendBtn" class="btn btn-send">Enviar</button>
+                    </div>
+                </div>
+            </main>
+            
+            <aside id="rightPanel" class="right-panel">
+                <div class="panel-header">
+                    <h3>Templates</h3>
+                </div>
+                <div id="templateList" class="template-list"></div>
+            </aside>
+        </div>
+    </div>
+    
+    <script src="/static/app.js"></script>
+</body>
+</html>
